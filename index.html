@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI Academy — 360° Virtual Classroom</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Booting virtual classroom&hellip;</p>
+  </div>
+
+  <canvas id="scene"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h1>Nexus AI Academy</h1>
+        <p>Enterprise Engineering Bootcamp &middot; Cohort 12</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="live"><i></i>LIVE</span>
+      <span class="chip" id="timer">01:12:34</span>
+      <span class="chip">36 online</span>
+    </div>
+  </header>
+
+  <aside id="panel" class="panel">
+    <section class="stats">
+      <div class="stat"><small>Commits today</small><strong id="sCommits">1,284</strong></div>
+      <div class="stat"><small>Tests passing</small><strong id="sTests">97.4%</strong></div>
+      <div class="stat"><small>AI suggestions accepted</small><strong id="sAi">862</strong></div>
+      <div class="stat"><small>Builds green</small><strong id="sBuilds">142</strong></div>
+    </section>
+    <section class="feed">
+      <h2><span class="pulse"></span>AI Copilot Activity</h2>
+      <ul id="feed"></ul>
+      <div class="typing" id="typing">Copilot is thinking<span>.</span><span>.</span><span>.</span></div>
+    </section>
+  </aside>
+
+  <nav class="dock">
+    <div class="group views">
+      <button data-view="overview" class="active">Overview</button>
+      <button data-view="instructor">Instructor</button>
+      <button data-view="student">Student</button>
+      <button data-view="top">Top-down</button>
+    </div>
+    <div class="group">
+      <button id="rotateBtn" class="toggle on">360&deg; Rotate</button>
+      <label class="speed">Speed <input id="speed" type="range" min="0.1" max="4" step="0.1" value="0.8" /></label>
+      <button id="labelsBtn" class="toggle on">Labels</button>
+      <button id="panelBtn" class="toggle on">Insights</button>
+      <button id="fsBtn">Fullscreen</button>
+    </div>
+  </nav>
+
+  <div class="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a pod label to focus</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
