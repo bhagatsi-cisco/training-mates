@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="same-origin" />
+  <title>Classroom · Training-Mates</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="classroom-page">
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Entering the classroom&hellip;</p>
+  </div>
+
+  <canvas id="scene" aria-label="3D classroom"></canvas>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">TM</div>
+      <div>
+        <h1 id="title">Training-Mates</h1>
+        <p id="subtitle"></p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="live"><i></i>LIVE</span>
+      <span class="chip" id="clock"></span>
+      <span class="chip" id="onlineChip">0 online</span>
+      <span class="chip warn" id="connChip" hidden>Reconnecting&hellip;</span>
+      <div class="user-menu">
+        <button class="user-btn" id="userBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span class="avatar-chip" id="userChip"></span>
+          <span id="userName"></span>
+        </button>
+        <div class="menu glass" id="userMenu" role="menu" hidden>
+          <button type="button" role="menuitem" id="mAvatar">Customise avatar</button>
+          <button type="button" role="menuitem" id="mPassword">Change password</button>
+          <a role="menuitem" id="mAdmin" href="/admin" hidden>Admin dashboard</a>
+          <button type="button" role="menuitem" id="mLogout" class="danger">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="announcement" class="announcement glass" role="status" hidden>
+    <strong>Announcement</strong>
+    <span id="announcementText"></span>
+    <button class="icon-btn" id="announcementClose" type="button" aria-label="Dismiss">&#x2715;</button>
+  </div>
+
+  <aside id="activity" class="activity glass" aria-label="Live activity">
+    <h2><span class="pulse"></span>Live activity</h2>
+    <ul id="activityList"></ul>
+  </aside>
+
+  <nav class="dock glass" aria-label="Classroom controls">
+    <div class="group views">
+      <button data-view="overview" class="active" type="button" title="Overview (1)">Overview</button>
+      <button data-view="me" type="button" title="My seat (2)">My seat</button>
+      <button data-view="instructor" type="button" title="Instructor view (3)">Instructor</button>
+      <button data-view="front" type="button" title="Front view (4)">Front</button>
+      <button data-view="top" type="button" title="Top-down (5)">Top</button>
+    </div>
+    <div class="group">
+      <button id="rotateBtn" class="toggle" type="button" title="Auto-rotate (R)">360&deg; Rotate</button>
+      <label class="speed">Speed <input id="speed" type="range" min="0.1" max="4" step="0.1" value="0.8" /></label>
+      <button id="namesBtn" class="toggle" type="button" title="Name tags (N)">Names</button>
+      <button id="activityBtn" class="toggle on" type="button">Activity</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+    </div>
+  </nav>
+
+  <div class="hint glass" id="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a glowing empty chair to move &middot; Click a mate to chat</div>
+
+  <div id="profileCard" class="profile-card glass" hidden></div>
+
+  <script type="module" src="/src/classroom/main.js"></script>
+</body>
+</html>

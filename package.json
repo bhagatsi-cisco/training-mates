@@ -1,0 +1,16 @@
+{
+  "name": "training-mates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Training-Mates: real-time 3D virtual classroom with chat, seating and admin controls.",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "build": "npm --prefix web run build",
+    "migrate": "npm --prefix server run migrate",
+    "seed": "npm --prefix server run seed",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "test": "npm --prefix server test"
+  }
+}

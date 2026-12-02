@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="same-origin" />
+  <title>Sign in · Training-Mates</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="auth-page">
+  <main class="auth">
+    <section class="auth-card glass">
+      <div class="brand">
+        <div class="logo">TM</div>
+        <div>
+          <h1>Training-Mates</h1>
+          <p class="muted">Your class. Your table. Your mates.</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="stack" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+        </div>
+        <button class="btn primary" type="submit">Enter classroom</button>
+        <p class="muted small-print">No account? Ask your admin for a username and one-time password.</p>
+      </form>
+
+      <form id="changeForm" class="stack" novalidate hidden>
+        <div>
+          <h2>Set your own password</h2>
+          <p class="muted">You signed in with a one-time password. Choose a new one to continue.</p>
+        </div>
+        <div class="field">
+          <label for="currentPassword">One-time / current password</label>
+          <input class="input" id="currentPassword" type="password" autocomplete="current-password" maxlength="128" required />
+        </div>
+        <div class="field">
+          <label for="newPassword">New password</label>
+          <input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+          <div class="meter"><span id="meterBar"></span></div>
+          <small class="muted">At least 10 characters with letters and numbers.</small>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm new password</label>
+          <input class="input" id="confirmPassword" type="password" autocomplete="new-password" maxlength="128" required />
+        </div>
+        <button class="btn primary" type="submit">Save &amp; continue</button>
+        <button class="btn" type="button" id="cancelChange">Sign out</button>
+      </form>
+
+      <p class="error-text" id="error" role="alert"></p>
+    </section>
+
+    <section class="auth-hero">
+      <h2>A real classroom, <span>live in 3D.</span></h2>
+      <ul>
+        <li><b>Find your table</b> and see your mates coding in real time.</li>
+        <li><b>Chat</b> with everyone, your table, or 1-to-1.</li>
+        <li><b>Move around</b> — click an empty chair and walk over.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>
