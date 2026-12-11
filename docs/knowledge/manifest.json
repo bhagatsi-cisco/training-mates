@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-10",
+  "articles": [
+    {
+      "id": "workspace-basics",
+      "file": "workspace-basics.md",
+      "title": "Workspace basics",
+      "audience": ["student", "instructor", "admin"],
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "team-collaboration",
+      "file": "team-collaboration.md",
+      "title": "Team collaboration",
+      "audience": ["student", "instructor", "admin"],
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "shared-room",
+      "file": "shared-room.md",
+      "title": "Room and common area",
+      "audience": ["student", "instructor", "admin"],
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "laptop-and-guide",
+      "file": "laptop-and-guide.md",
+      "title": "Laptop and app guide",
+      "audience": ["student", "instructor", "admin"],
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "admin-people",
+      "file": "admin-people.md",
+      "title": "Admin: people and onboarding",
+      "audience": ["admin"],
+      "updated": "2026-12-10"
+    }
+  ]
+}

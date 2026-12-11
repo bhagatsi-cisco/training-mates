@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="same-origin" />
+  <title>My profile · Training-Mates</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="profile-page">
+  <header class="page-top glass">
+    <a class="brand" href="/classroom">
+      <div class="logo">TM</div>
+      <div><strong>Training-Mates</strong><small class="muted">My profile</small></div>
+    </a>
+    <nav class="row">
+      <a class="btn small" href="/classroom">Back to classroom</a>
+      <a class="btn small" id="adminLink" href="/admin" hidden>Admin console</a>
+      <button class="btn small" id="logoutBtn" type="button">Sign out</button>
+    </nav>
+  </header>
+  <main id="profile" class="profile-layout">
+    <p class="muted">Loading&hellip;</p>
+  </main>
+  <script type="module" src="/src/pages/profile/profile.js"></script>
+</body>
+</html>

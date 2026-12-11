@@ -15,31 +15,85 @@
 
   <canvas id="scene" aria-label="3D classroom"></canvas>
 
-  <header class="topbar glass">
-    <div class="brand">
-      <div class="logo">TM</div>
-      <div>
-        <h1 id="title">Training-Mates</h1>
-        <p id="subtitle"></p>
-      </div>
-    </div>
-    <div class="status">
-      <span class="live"><i></i>LIVE</span>
-      <span class="chip" id="clock"></span>
-      <span class="chip" id="onlineChip">0 online</span>
-      <span class="chip warn" id="connChip" hidden>Reconnecting&hellip;</span>
-      <div class="user-menu">
-        <button class="user-btn" id="userBtn" type="button" aria-haspopup="menu" aria-expanded="false">
-          <span class="avatar-chip" id="userChip"></span>
-          <span id="userName"></span>
-        </button>
-        <div class="menu glass" id="userMenu" role="menu" hidden>
-          <button type="button" role="menuitem" id="mAvatar">Customise avatar</button>
-          <button type="button" role="menuitem" id="mPassword">Change password</button>
-          <a role="menuitem" id="mAdmin" href="/admin" hidden>Admin dashboard</a>
-          <button type="button" role="menuitem" id="mLogout" class="danger">Sign out</button>
+  <button id="controlsToggle" class="profile-fab" type="button" aria-expanded="false" aria-controls="topActions" aria-label="Open menu and settings" title="Menu and settings">
+    <span class="avatar-chip" id="fabChip"></span>
+    <span class="fab-dot" id="fabDot"></span>
+  </button>
+
+  <header class="topbar control-center glass" id="topActions" hidden>
+    <div class="cc-head">
+      <div class="brand">
+        <div class="logo">TM</div>
+        <div>
+          <h1 id="title">Training-Mates</h1>
+          <p id="subtitle"></p>
         </div>
       </div>
+      <div class="cc-chips">
+        <span class="live"><i></i>LIVE</span>
+        <span class="chip" id="clock"></span>
+        <span class="chip" id="onlineChip">0 online</span>
+        <span class="chip warn" id="connChip" hidden>Reconnecting&hellip;</span>
+      </div>
+    </div>
+    <div class="cc-user">
+      <span class="avatar-chip big" id="userChip"></span>
+      <div class="cc-user-name"><strong id="userName"></strong>
+        <button class="status-btn" id="statusBtn" type="button" title="Set your status (S)">
+          <span class="dot" id="statusDot"></span><span id="statusLabel">Available</span>
+        </button>
+      </div>
+    </div>
+    <div class="cc-section">
+      <h2>Account</h2>
+      <div class="cc-grid">
+        <a class="cc-item" href="/profile">My profile</a>
+        <button type="button" class="cc-item" id="mAvatar">Customise character</button>
+        <button type="button" class="cc-item" id="mPassword">Change password</button>
+        <button type="button" class="cc-item" id="orgBtn" title="Org explorer (O)">Org chart</button>
+        <a class="cc-item" id="mAdmin" href="/admin" hidden>Admin console</a>
+        <button type="button" class="cc-item danger" id="mLogout">Sign out</button>
+      </div>
+    </div>
+    <div class="cc-section">
+      <h2>Room views</h2>
+      <div class="cc-grid">
+        <button data-view="instructor" class="cc-item" type="button" title="Instructor view (3)">Instructor</button>
+        <button data-view="front" class="cc-item" type="button" title="Front view (4)">Front</button>
+        <button data-view="top" class="cc-item" type="button" title="Top-down (5)">Top</button>
+      </div>
+    </div>
+    <div class="cc-section">
+      <h2>Go to</h2>
+      <div class="cc-selects">
+        <select id="screenSpot" class="dock-select" aria-label="Walk to a destination">
+          <option value="">Places</option>
+          <option value="screenLeft">Left screen</option>
+          <option value="screenCenter">Center screen</option>
+          <option value="screenRight">Right screen</option>
+          <option value="commons">Common area</option>
+        </select>
+        <select id="podSummary" class="dock-select" aria-label="Open team summary"><option value="">Teams</option></select>
+        <select id="amenitySelect" class="dock-select" aria-label="Use a common-area station">
+          <option value="">Stations</option>
+          <option value="coffee">Coffee</option>
+          <option value="water">Water</option>
+          <option value="snack">Snacks</option>
+          <option value="massageLeft">Massage chair 1</option>
+          <option value="massageRight">Massage chair 2</option>
+          <option value="sofaLeft">Sofa seat 1</option>
+          <option value="sofaRight">Sofa seat 2</option>
+        </select>
+      </div>
+    </div>
+    <div class="cc-section">
+      <h2>Display</h2>
+      <div class="cc-grid">
+        <button id="rotateBtn" class="cc-item toggle" type="button" title="Auto-rotate (R)">360&deg; rotate</button>
+        <button id="namesBtn" class="cc-item toggle" type="button" title="Name tags (N)">Name tags</button>
+        <button id="fsBtn" class="cc-item" type="button">Fullscreen</button>
+      </div>
+      <label class="speed">Rotation speed <input id="speed" type="range" min="0.1" max="4" step="0.1" value="0.8" /></label>
     </div>
   </header>
 
@@ -49,32 +103,73 @@
     <button class="icon-btn" id="announcementClose" type="button" aria-label="Dismiss">&#x2715;</button>
   </div>
 
-  <aside id="activity" class="activity glass" aria-label="Live activity">
-    <h2><span class="pulse"></span>Live activity</h2>
-    <ul id="activityList"></ul>
-  </aside>
+  <div id="seatPrompt" class="seat-prompt glass" role="status" hidden>
+    <span class="pulse"></span>
+    <span>Pick your seat &mdash; click any <b>glowing empty chair</b>.</span>
+  </div>
 
-  <nav class="dock glass" aria-label="Classroom controls">
-    <div class="group views">
-      <button data-view="overview" class="active" type="button" title="Overview (1)">Overview</button>
-      <button data-view="me" type="button" title="My seat (2)">My seat</button>
-      <button data-view="instructor" type="button" title="Instructor view (3)">Instructor</button>
-      <button data-view="front" type="button" title="Front view (4)">Front</button>
-      <button data-view="top" type="button" title="Top-down (5)">Top</button>
+  <nav class="rail rail-left" id="classroomControls" aria-label="View and movement">
+    <div class="walk-pad" role="group" aria-label="Walk">
+      <button data-walk="up" type="button" aria-label="Walk forward" title="Walk forward (Up arrow)">&#8593;</button>
+      <button data-walk="left" type="button" aria-label="Walk left" title="Walk left (Left arrow)">&#8592;</button>
+      <button data-walk="down" type="button" aria-label="Walk backward" title="Walk backward (Down arrow)">&#8595;</button>
+      <button data-walk="right" type="button" aria-label="Walk right" title="Walk right (Right arrow)">&#8594;</button>
     </div>
-    <div class="group">
-      <button id="rotateBtn" class="toggle" type="button" title="Auto-rotate (R)">360&deg; Rotate</button>
-      <label class="speed">Speed <input id="speed" type="range" min="0.1" max="4" step="0.1" value="0.8" /></label>
-      <button id="namesBtn" class="toggle" type="button" title="Name tags (N)">Names</button>
-      <button id="activityBtn" class="toggle on" type="button">Activity</button>
-      <button id="fsBtn" type="button">Fullscreen</button>
+    <div class="rail-group" role="group" aria-label="Camera perspective">
+      <button class="rail-btn" data-camera="fpp" type="button" aria-pressed="false" aria-label="First-person view" data-tip="FPP - eyes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button class="rail-btn" data-camera="tpp" type="button" aria-pressed="false" aria-label="Third-person view" data-tip="TPP - behind">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 21v-2.5A4.5 4.5 0 0 1 10 14h4a4.5 4.5 0 0 1 4.5 4.5V21"/></svg>
+      </button>
+      <button class="rail-btn" data-camera="orbit" type="button" aria-pressed="true" aria-label="Free orbit view" data-tip="Orbit - free">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/></svg>
+      </button>
+    </div>
+    <div class="rail-group" role="group" aria-label="Quick views">
+      <button class="rail-btn" data-view="me" type="button" aria-label="Focus on me" data-tip="My spot (2)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
+      <button class="rail-btn active" data-view="overview" type="button" aria-label="Room overview" data-tip="Overview (1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
     </div>
   </nav>
 
-  <div class="hint glass" id="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a glowing empty chair to move &middot; Click a mate to chat</div>
+  <nav class="rail rail-right" aria-label="Quick actions">
+    <button class="rail-btn" id="returnSeatBtn" type="button" aria-label="Return to my seat" data-tip="My seat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v8H7zM5 12h14v3H5zM8 15v6M16 15v6"/></svg>
+    </button>
+    <button class="rail-btn" id="laptopBtn" type="button" aria-label="Open my laptop" data-tip="My laptop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/></svg>
+    </button>
+    <button class="rail-btn" id="commonsBtn" type="button" aria-label="Go to the common area" data-tip="Common area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg>
+    </button>
+    <button class="rail-btn" id="gamesBtn" type="button" aria-label="Chess games" data-tip="Games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M8 18h8M10 18l-1-6h6l-1 6M9 12a3 3 0 1 1 6 0"/></svg>
+    </button>
+    <button class="rail-btn" id="collaborationBtn" type="button" aria-label="Polls and daily stand-up" data-tip="Team tools">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+    </button>
+    <button class="rail-btn" id="quizzesBtn" type="button" aria-label="Team quizzes" data-tip="Quizzes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
+    </button>
+    <button class="rail-btn" data-board="tasks" type="button" aria-label="Task board" data-tip="Tasks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>
+    </button>
+    <button class="rail-btn" data-board="notice" type="button" aria-label="Notice board" data-tip="Notices">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>
+    </button>
+    <button class="rail-btn" data-board="fun" type="button" aria-label="Kudos wall" data-tip="Kudos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+    </button>
+  </nav>
+
+  <div class="hint glass" id="hint">Drag to look around &middot; Arrow keys to walk &middot; Click a chair to sit &middot; Click a person, board or station to interact</div>
 
   <div id="profileCard" class="profile-card glass" hidden></div>
 
-  <script type="module" src="/src/classroom/main.js"></script>
+  <script type="module" src="/src/pages/classroom/main.js"></script>
 </body>
 </html>

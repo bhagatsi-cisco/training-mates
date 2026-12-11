@@ -3,17 +3,35 @@ import helmet from '@fastify/helmet';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
 import websocket from '@fastify/websocket';
-import { safeEqual } from './lib/crypto.js';
-import { HttpError } from './lib/http.js';
-import { getSession, purgeExpiredSessions } from './services/sessions.js';
-import { Hub } from './realtime/hub.js';
-import authRoutes from './routes/auth.js';
-import classroomRoutes from './routes/classroom.js';
-import adminRoutes from './routes/admin.js';
-import realtimeRoutes from './routes/realtime.js';
-import pageRoutes from './routes/pages.js';
+import { safeEqual } from './core/crypto.js';
+import { HttpError } from './core/http.js';
+import { Hub } from './core/realtime/hub.js';
+import { getSession, isSessionValid, purgeExpiredSessions } from './modules/auth/sessions.js';
+import { PresenceState } from './modules/presence/state.js';
+import authRoutes from './modules/auth/routes.js';
+import usersRoutes from './modules/users/routes.js';
+import settingsRoutes from './modules/settings/routes.js';
+import classroomRoutes from './modules/classroom/routes.js';
+import chatRoutes from './modules/chat/routes.js';
+import noticesRoutes from './modules/notices/routes.js';
+import tasksRoutes from './modules/tasks/routes.js';
+import kudosRoutes from './modules/kudos/routes.js';
+import orgRoutes from './modules/org/routes.js';
+import presenceRoutes from './modules/presence/routes.js';
+import adminRoutes from './modules/admin/routes.js';
+import quizzesRoutes from './modules/quizzes/routes.js';
+import gamesRoutes from './modules/games/routes.js';
+import helpRoutes from './modules/help/routes.js';
+import collaborationRoutes from './modules/collaboration/routes.js';
+import webRoutes from './modules/web/routes.js';
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+/** Feature modules, each an encapsulated Fastify plugin. Order only matters for `webRoutes` (last). */
+const MODULES = [
+  authRoutes, usersRoutes, settingsRoutes, classroomRoutes, chatRoutes, noticesRoutes,
+  tasksRoutes, kudosRoutes, orgRoutes, presenceRoutes, quizzesRoutes, gamesRoutes, helpRoutes, collaborationRoutes, adminRoutes, webRoutes,
+];
 
 export async function buildApp({ db, config, logger = true }) {
   const app = Fastify({
@@ -25,10 +43,10 @@ export async function buildApp({ db, config, logger = true }) {
     bodyLimit: 16 * 1024,
   });
 
-  const hub = new Hub(db, app.log);
   app.decorate('db', db);
   app.decorate('config', config);
-  app.decorate('hub', hub);
+  app.decorate('hub', new Hub({ log: app.log, isSessionValid: (hash) => isSessionValid(db, hash) }));
+  app.decorate('presence', new PresenceState());
   app.decorateRequest('user', null);
   app.decorateRequest('session', null);
 
@@ -98,11 +116,7 @@ export async function buildApp({ db, config, logger = true }) {
 
   app.get('/api/health', { config: { rateLimit: false } }, async () => ({ ok: true }));
 
-  await app.register(authRoutes);
-  await app.register(classroomRoutes);
-  await app.register(adminRoutes);
-  await app.register(realtimeRoutes);
-  await app.register(pageRoutes);
+  for (const mod of MODULES) await app.register(mod);
 
   purgeExpiredSessions(db);
   const purgeTimer = setInterval(() => purgeExpiredSessions(db), 60 * 60 * 1000);
@@ -110,7 +124,7 @@ export async function buildApp({ db, config, logger = true }) {
 
   app.addHook('onClose', async () => {
     clearInterval(purgeTimer);
-    hub.close();
+    app.hub.close();
   });
 
   return app;

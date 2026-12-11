@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 
 const r = (p) => fileURLToPath(new URL(p, import.meta.url));
-const PRETTY = { '/classroom': '/classroom.html', '/admin': '/admin.html' };
+const PRETTY = { '/classroom': '/classroom.html', '/admin': '/admin.html', '/profile': '/profile.html' };
 
 export default defineConfig({
   plugins: [
@@ -34,6 +34,7 @@ export default defineConfig({
       input: {
         index: r('./index.html'),
         classroom: r('./classroom.html'),
+        profile: r('./profile.html'),
         admin: r('./admin.html'),
       },
     },

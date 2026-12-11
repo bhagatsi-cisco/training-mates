@@ -1,7 +1,0 @@
-**/node_modules
-web/dist
-server/data
-**/*.db*
-**/initial-credentials*.csv
-.env
-.git

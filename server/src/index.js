@@ -1,5 +1,5 @@
-import { loadConfig } from './config.js';
-import { openDb } from './db/index.js';
+import { loadConfig } from './core/config.js';
+import { openDb } from './core/db/index.js';
 import { buildApp } from './app.js';
 
 const config = loadConfig();

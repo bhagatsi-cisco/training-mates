@@ -1,16 +1,28 @@
 {
   "name": "training-mates",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Training-Mates: real-time 3D virtual classroom with chat, seating and admin controls.",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix web install",
-    "build": "npm --prefix web run build",
+    "build": "npm run knowledge:check && npm --prefix web run build",
+    "knowledge:check": "node server/scripts/validate-knowledge.js",
+    "presentations:build": "node docs/presentations/generate.js",
+    "demo": "node server/scripts/demo.js",
     "migrate": "npm --prefix server run migrate",
     "seed": "npm --prefix server run seed",
     "start": "npm --prefix server start",
     "dev:server": "npm --prefix server run dev",
     "dev:web": "npm --prefix web run dev",
     "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "pptxgenjs": "4.0.0"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.0.3"
+    }
   }
 }
